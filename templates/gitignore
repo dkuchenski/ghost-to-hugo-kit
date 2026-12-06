@@ -1,0 +1,9 @@
+/public/
+/resources/_gen/
+.hugo_build.lock
+.venv/
+.DS_Store
+# The Ghost export contains user accounts and settings. Never commit it.
+/ghost-export/
+/ghost-backup/
+*.ghost.*.json

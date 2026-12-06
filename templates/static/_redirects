@@ -1,0 +1,13 @@
+# Cloudflare Pages redirects: keep old Ghost URLs working.
+# Post URLs (/<slug>/) don't need entries; Hugo keeps them identical.
+# Add any custom redirects from Ghost (Settings -> Labs -> Redirects) below.
+/tag/*               /tags/:splat   301
+/rss                 /index.xml     301
+/rss/                /index.xml     301
+/author/*            /about/        301
+/sitemap-posts.xml   /sitemap.xml   301
+/sitemap-pages.xml   /sitemap.xml   301
+/sitemap-tags.xml    /sitemap.xml   301
+/sitemap-authors.xml /sitemap.xml   301
+/ghost               /              301
+/ghost/*             /              301

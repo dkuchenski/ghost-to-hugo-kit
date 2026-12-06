@@ -1,0 +1,75 @@
+# Starter config for a Ghost blog moved to Hugo + PaperMod.
+# Replace every ALL-CAPS placeholder wrapped in double underscores (the inventory command prints most values).
+baseURL = "__BASE_URL__"            # e.g. "https://example.com/"  (trailing slash)
+locale = "__LOCALE__"               # e.g. "en-us"
+title = "__TITLE__"
+theme = "PaperMod"
+enableRobotsTXT = true
+timeZone = "__TIMEZONE__"           # Ghost setting, e.g. "America/Los_Angeles"
+
+[pagination]
+  pagerSize = 15
+
+# Keep Ghost's flat post URLs: /<slug>/  (this is what preserves your SEO)
+[permalinks]
+  [permalinks.page]
+    posts = "/:slug/"
+
+[taxonomies]
+  tag = "tags"                      # Ghost used /tag/<slug>/; static/_redirects maps it
+
+# Uncomment to keep your Google Analytics property (only injected in production builds).
+# [services.googleAnalytics]
+#   ID = "G-XXXXXXXXXX"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]    # JSON powers the search page
+
+[markup.goldmark.renderer]
+  unsafe = true                     # allow raw-HTML embeds carried over from Ghost
+
+[markup.highlight]
+  noClasses = false
+  codeFences = true
+  guessSyntax = false
+
+[params]
+  description = "__DESCRIPTION__"
+  author = "__AUTHOR__"
+  defaultTheme = "auto"
+  DateFormat = "January 2, 2006"
+  ShowReadingTime = true
+  ShowCodeCopyButtons = true
+  ShowShareButtons = false
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = false
+  ShowToc = false
+
+  [params.homeInfoParams]
+    Title = "__TITLE__"
+    Content = "__DESCRIPTION__"
+
+  [[params.socialIcons]]
+    name = "rss"
+    url = "/index.xml"
+
+  [params.fuseOpts]
+    keys = ["title", "summary", "content"]
+
+[menus]
+  [[menus.main]]
+    name = "Archive"
+    url = "/archives/"
+    weight = 10
+  [[menus.main]]
+    name = "Tags"
+    url = "/tags/"
+    weight = 20
+  [[menus.main]]
+    name = "Search"
+    url = "/search/"
+    weight = 30
+  [[menus.main]]
+    name = "About"
+    url = "/about/"
+    weight = 40

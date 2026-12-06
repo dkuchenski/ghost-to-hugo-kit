@@ -1,0 +1,10 @@
+{
+  "_comment": "Only needed if your Ghost site had injected spam or content you want stripped. Copy to cleanup.json, edit, pass --cleanup-config cleanup.json. Every removal is listed in migration/conversion-report.md.",
+  "remove_blocks_linking_to": ["spam-domain.example", "another-bad-domain.example"],
+  "remove_blocks_with_keywords": ["casino", "replica watches?", "cheap jerseys?"],
+  "keyword_threshold": 2,
+  "residual_markers": ["spam-domain", "casino"],
+  "ignore_updated_at_after": "2026-07-01",
+  "skip_slugs": ["test", "old-draft-page"],
+  "allow_script_hosts": ["embed.example.com"]
+}

@@ -1,0 +1,11 @@
+# Cloudflare Pages response headers.
+# HSTS: start without includeSubDomains/preload. Only add them once you are sure
+# EVERY subdomain (mail, autodiscover, old apps...) serves HTTPS; preload is hard to undo.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/images/*
+  Cache-Control: public, max-age=31536000, immutable
