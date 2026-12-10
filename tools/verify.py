@@ -110,6 +110,11 @@ def cmd_remote(args) -> int:
     status, ctype, body = final(base + "/index.xml")
     if status != 200 or b"<rss" not in body:
         fails.append(f"/index.xml is not RSS (status {status}, {ctype})")
+    post = next((u for u in urls if re.fullmatch(r"/[^/]+/", u) and u != "/rss/"), None)
+    if post:
+        code, loc = first_hop(base + post + "amp/")
+        if code != 301 or not loc.rstrip("/").endswith(post.rstrip("/")):
+            fails.append(f"{post}amp/ should 301 to {post} (got {code} {loc}); old AMP links will break")
     code, _ = first_hop(base + "/ghost/")
     if code != 301:
         fails.append(f"/ghost/ should 301 (got {code}); old admin URL is reachable or 404s")

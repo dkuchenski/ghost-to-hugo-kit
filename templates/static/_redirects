@@ -11,3 +11,6 @@
 /sitemap-authors.xml /sitemap.xml   301
 /ghost               /              301
 /ghost/*             /              301
+# Ghost's AMP pages (/<slug>/amp/). Remove these two lines if a tag is named "amp".
+/:slug/amp/          /:slug/        301
+/:slug/amp           /:slug/        301
